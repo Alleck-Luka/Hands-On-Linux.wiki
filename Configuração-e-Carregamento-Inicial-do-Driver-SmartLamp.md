@@ -225,3 +225,8 @@ make
 sudo insmod probe_2025.ko
 make clean
 ```
+O comando "sudo nano /etc/modprobe.d/blacklist.conf" serve para incluir em uma espécie de "lista negra" o driver padrão responsável por fazer o Linux se conectar ao ESP32 CH340, de nome "cdc_acm". Caso não haja esse passo, o driver padrão irá tomar para si o ESP32 antes que o probe_2025 consiga, impedindo que o probe_2025 possa fazer qualquer coisa com o circuito. Segue como deve estar no arquivo "blacklist.conf":
+```
+#Substituting the USB driver for a custom one from Devtitans' Hands-On-Linux
+blacklist cdc_acm
+```
