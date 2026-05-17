@@ -219,7 +219,7 @@ static void usb_disconnect(struct usb_interface *interface) {
 Para que o driver pudesse identificar o dispositivo ESP32, foi utilizado o comando `lsusb` para verificar o vendor ID e o product ID.
 <img width="808" height="188" alt="lsusb2026" src="https://github.com/user-attachments/assets/5ce8e397-6281-4f15-b604-6773d5d7157f" />
 
-# Instalacão do módulo probe_2025
+# Instalação do módulo probe_2025
 Para instalar o módulo, foram seguidos os seguintes comandos:
 ```
 sudo nano /etc/modprobe.d/blacklist.conf
@@ -238,4 +238,5 @@ Em um segundo terminal, foi utilizado o comando `dmesg -w para visualizar os out
 
 Para verificar se o módulo tinha sido realmente carregado, usou-se o comando `lsmod | grep probe`. Para descarregar o módulo, usou-se `sudo rmmod probe_2025`.
 
+# Contribuições
 Contribuiu para as tasks 2.1, 2.2, 2.3 e 2.4 o membro de equipe Thiago Chaves.
