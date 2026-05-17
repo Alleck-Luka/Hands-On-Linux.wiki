@@ -16,7 +16,7 @@ Segue uma foto para garantir ao professor que, na prática, o circuito aqui feit
 
 ## ESP32 QinHeng Electronics CH340 x ESP32 Silicon Labs CP2102
 Dado que o ESP32 que consegui comprar não era da Silicon Labs, foi configurado:
-* "blacklist cdc_acm" em /etc/modprobe.d/blacklist.conf (ao invés de "blacklist cp210x");
+* `blacklist cdc_acm` em "/etc/modprobe.d/blacklist.conf" (ao invés de `blacklist cp210x`);
 * VENDOR_ID=0x1a86 (ao invés de 0x10C4);
 * PRODUCT_ID=0x55d4 (ao invés de 0xEA60).
 
@@ -225,11 +225,13 @@ make
 sudo insmod probe_2025.ko
 make clean
 ```
-O comando "sudo nano /etc/modprobe.d/blacklist.conf" serve para incluir em uma espécie de "lista negra" o driver padrão responsável por fazer o Linux se conectar ao ESP32 CH340, de nome "cdc_acm". Caso não haja esse passo, o driver padrão irá tomar para si o ESP32 antes que o probe_2025 consiga, impedindo que o probe_2025 possa fazer qualquer coisa com o circuito. Segue como deve estar no arquivo "blacklist.conf":
+O comando sudo nano /etc/modprobe.d/blacklist.conf` serve para incluir em uma espécie de "lista negra" o driver padrão responsável por fazer o Linux se conectar ao ESP32 CH340, de nome "cdc_acm". Caso não haja esse passo, o driver padrão irá tomar para si o ESP32 antes que o probe_2025 consiga, impedindo que o probe_2025 possa fazer qualquer coisa com o circuito. Segue como deve estar no arquivo "blacklist.conf":
 ```
 #Substituting the USB driver for a custom one from Devtitans' Hands-On-Linux
 blacklist cdc_acm
 ```
-Em um segundo terminal, foi utilizado o comando `dmesg -w` para visualizar os outputs dos drivers em tempo real. Com o ESP32 no conectado ao USB e então enviando o comando "sudo insmod probe_2025.ko", o seguinte output aparece: 
+Em um segundo terminal, foi utilizado o comando `dmesg -w para visualizar os outputs dos drivers em tempo real. Com o ESP32 no conectado ao USB e então enviando o comando "sudo insmod probe_2025.ko", o seguinte output aparece: 
  
 <img width="841" height="174" alt="Sucesso1-1" src="https://github.com/user-attachments/assets/80159d4b-e5d7-4baf-aaae-bc13fd5df53d" />
+
+Para verificar se o módulo tinha sido realmente carregado, usou-se o comando `lsmod | grep probe`. Para descarregar o módulo, usou-se `sudo rmmod probe_2025`.
