@@ -21,7 +21,7 @@ Dado que o ESP32 que consegui comprar não era da Silicon Labs, foi configurado:
 * VENDOR_ID=0x1a86 (ao invés de 0x10C4);
 * PRODUCT_ID=0x55d4 (ao invés de 0xEA60).
 
-Além disso, para testes, esta equipe reconfigurou o código para funcionar tanto no modelo CH340 quanto no modelo CP2102. O código teve o processamento teve que ser alterado porque as mensagens de controle do CP2102 (0x41, 0x0001, 0x1E) não servem para o CH340. E também porque esse segue o padrão CDC-ACM (Communication Device Class - Abstract Control Model), o que significa que o ESP32 da QinHeng Electronics possui duas interfaces, e os endpoints de dados estão presentes apenas na segunda.
+Além disso, para testes, esta equipe reconfigurou o código para funcionar tanto no modelo CH340 quanto no modelo CP2102. O processamento do código teve que ser alterado porque as mensagens de controle do CP2102 (0x41, 0x0001, 0x1E) não servem para o CH340. E também porque esse segue o padrão CDC-ACM (Communication Device Class - Abstract Control Model), o que significa que o ESP32 da QinHeng Electronics possui duas interfaces, e os endpoints de dados estão presentes apenas na segunda.
 
 Segue o código utilizado para o relatório: 
 
