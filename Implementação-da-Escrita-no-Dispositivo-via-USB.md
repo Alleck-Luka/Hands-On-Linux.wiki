@@ -1,4 +1,4 @@
-Foi adicionado ao código anterior o método usb_write_serial():
+Foi adicionado ao novo código apresentado na seção "Configuração e Carregamento Inicial do Driver SmartLamp" o método "usb_write_serial()" (o mesmo que está no repositório original):
 
 ```
 // Envia um comando para o dispositivo USB
@@ -25,6 +25,31 @@ static int usb_write_serial(char *cmd, int param) {
         return -1;
     }
 
+    return 0;
+}
+```
+
+A função acima é chamada no final de "usb_prob()":
+```
+// Executado quando o dispositivo é conectado na USB
+static int usb_probe(struct usb_interface *interface, const struct usb_device_id *id) {
+    ...
+
+    ret = smartlamp_config_serial(smartlamp_device);
+    if (ret) {
+        printk(KERN_ERR "SmartLamp: Falha na configuracao da serial\n");
+        kfree(usb_in_buffer);
+        kfree(usb_out_buffer);
+        return ret;
+    }
+
+    printk(KERN_INFO "SmartLamp: Driver inicializado com sucesso!\n");
+
+    // TASK 2.2: Chame a função usb_write_serial para enviar o comando SET_LED com valor 100
+    // Descomente a linha abaixo e implemente a função usb_write_serial
+    ret = usb_write_serial("SET_TRESHOLD", 1);
+    ret = usb_write_serial("SET_LED", 100);
+    
     return 0;
 }
 ```
