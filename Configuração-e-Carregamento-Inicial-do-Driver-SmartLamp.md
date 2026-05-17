@@ -1,5 +1,4 @@
-# AVISO
-***
+# LEIA ESTE AVISO
 Apesar do código ter sido terminado e entregue nessa sexta-feira (15/05/2026), este relatório teve início no dia 16/05/2026. Isso significa que -- enquanto os relatórios das tasks 2.1, 2.2, 2.3 e 2.4 eram escritos --, estive sem acesso à protoboard do SmartLamp, que fica guardada na sala de aula.
 
 Dito isso, para poder registrar as fotos e listar os comandos solicitados pelas tarefas do Hands-On-Linux, percebi que só havia uma única saída clara: comprar os meus próprios ESP32, jumpers, resitores, LEDs, protoboard, LDR e cabo de alimentação. 
@@ -214,4 +213,15 @@ static void usb_disconnect(struct usb_interface *interface) {
 }
 ```
 
+# Identificacão do ESP32 entre os dispositivos USB 
+Para que o driver pudesse identificar o dispositivo ESP32, foi utilizado o comando `lsusb` para verificar o vendor ID e o product ID.
+<img width="808" height="188" alt="lsusb2026" src="https://github.com/user-attachments/assets/5ce8e397-6281-4f15-b604-6773d5d7157f" />
 
+# Instalacão do módulo probe_2025
+Para instalar o módulo, foram seguidos os seguintes comandos:
+```
+sudo nano /etc/modprobe.d/blacklist.conf
+make
+sudo insmod probe_2025.ko
+make clean
+```
