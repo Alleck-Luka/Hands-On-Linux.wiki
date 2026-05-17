@@ -74,7 +74,7 @@ struct cdc_line_coding {
     __u8   bDataBits;   // Data bits (8)
 } __attribute__((packed));
 
-// Função para configurar os parâmetros seriais do CP2102 via Control-Messages
+// Função para configurar os parâmetros seriais do CP2102 e do CH340 via Control-Messages
 static int smartlamp_config_serial(struct usb_device *dev)
 {
     int ret;
