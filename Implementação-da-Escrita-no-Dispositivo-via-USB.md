@@ -28,8 +28,22 @@ static int usb_write_serial(char *cmd, int param) {
     return 0;
 }
 ```
+Primeiramente, "sprintf()" formata dados do comando requisitado para uma única string que será enviada para o firmware através da função ¨usb_bulk_msg()", a qual pode ser utilizada para enviar e ler mensagens. Segundo a [documentacão do kernel Linux](https://www.kernel.org/doc/html/v4.14/driver-api/usb/writing_usb_driver.html), os parâmetros possuem as seguintes funcões:
 
-A função acima é chamada no final de "usb_prob()":
+* struct usb_device * usb_dev
+    pointer to the usb device to send the message to
+* unsigned int pipe
+    endpoint “pipe” to send the message to
+* void* data
+    pointer to the data to send
+* int len
+    length in bytes of the data to send
+* int* actual_length
+    pointer to a location to put the actual length transferred in bytes
+* int timeout
+    time in msecs to wait for the message to complete before timing out (if 0 the wait is forever)
+
+A função "usb_write_serial()" é chamada ao final de "usb_prob()":
 ```
 // Executado quando o dispositivo é conectado na USB
 static int usb_probe(struct usb_interface *interface, const struct usb_device_id *id) {
@@ -53,3 +67,6 @@ static int usb_probe(struct usb_interface *interface, const struct usb_device_id
     return 0;
 }
 ```
+Os comandos enviados têm os seguintes papéis:
+* "SET_TRESHOLD 1" -> Por conta do "ldrTreshold = 100" no código introduzido durante as tarefas da subequipe "Firmware e Protótipo", esse comando foi adicionado para que os valores do LDR pudessem se sobressair e fazer o LED brilhar;
+* "SET_LED 100" -> Aumenta a intensidade do LED para 100%.
