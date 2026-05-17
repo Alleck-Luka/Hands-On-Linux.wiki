@@ -1,6 +1,8 @@
 # LEIA ESTE AVISO
 Apesar do código ter sido terminado e entregue nessa sexta-feira (15/05/2026), este relatório teve início no dia 16/05/2026. Isso significa que -- enquanto os relatórios das tasks 2.1, 2.2, 2.3 e 2.4 eram escritos --, estive sem acesso à protoboard do SmartLamp, que fica guardada na sala de aula.
 
+Mas que fique claro: o código disponível no repositório (segundo testes realizados) funciona corretamente, e foi desenvolvido pelo aluno Thiago Chaves entre os dias 13/05 e 15/05.
+
 Dito isso, para poder registrar as fotos e listar os comandos solicitados pelas tarefas do Hands-On-Linux, percebi que só havia uma única saída clara: comprar os meus próprios ESP32, jumpers, resitores, LEDs, protoboard, LDR e cabo de alimentação. 
 
 Tendo os itens em mãos, repliquei o mesmo circuito da subequipe "Firmware e Protótipo" (1.1, 1.2, 1.3, 1.4). No entanto, por falta de recursos, utilizei o ESP32 modelo QinHeng Electronics CH340 (ao invés do ESP32 Silicon Labs CP2102, que é usado em sala) e não pude colocar um LDR na protoboard (que ainda assim pude testar, pois o pino 32 pôde detectar variações no ambiente e mostrar números aleatórios entre 0 e 50). O código utilizado para o firmware continua sendo o mesmo feito pela equipe anterior, porém com "ldrPin = 32".
@@ -235,3 +237,5 @@ Em um segundo terminal, foi utilizado o comando `dmesg -w para visualizar os out
 <img width="841" height="174" alt="Sucesso1-1" src="https://github.com/user-attachments/assets/80159d4b-e5d7-4baf-aaae-bc13fd5df53d" />
 
 Para verificar se o módulo tinha sido realmente carregado, usou-se o comando `lsmod | grep probe`. Para descarregar o módulo, usou-se `sudo rmmod probe_2025`.
+
+Contribui
