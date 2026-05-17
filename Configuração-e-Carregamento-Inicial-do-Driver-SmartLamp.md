@@ -1,5 +1,5 @@
 # LEIA ESTE AVISO
-Apesar do código ter sido terminado e entregue nessa sexta-feira (15/05/2026), este relatório teve início no dia 16/05/2026. Isso significa que -- enquanto os relatórios das tasks 2.1, 2.2, 2.3 e 2.4 eram escritos --, estive sem acesso à protoboard do SmartLamp, que fica guardada na sala de aula.
+Apesar do código ter sido terminado e entregue nessa sexta-feira (15/05/2026), este relatório teve início no dia 16/05/2026. Isso significa que - enquanto os relatórios das tasks 2.1, 2.2, 2.3 e 2.4 eram escritos -, estive sem acesso à protoboard do SmartLamp, que fica guardada na sala de aula.
 
 Mas que fique claro: o código disponível no repositório (segundo testes realizados) funciona corretamente, e foi desenvolvido pelo aluno Thiago Chaves entre os dias 13/05 e 15/05.
 
@@ -238,4 +238,4 @@ Em um segundo terminal, foi utilizado o comando `dmesg -w para visualizar os out
 
 Para verificar se o módulo tinha sido realmente carregado, usou-se o comando `lsmod | grep probe`. Para descarregar o módulo, usou-se `sudo rmmod probe_2025`.
 
-Contribui
+Contribuiu para as tasks 2.1, 2.2, 2.3 e 2.4 o membro de equipe Thiago Chaves.
