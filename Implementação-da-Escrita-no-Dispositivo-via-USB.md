@@ -34,11 +34,11 @@ Primeiramente, "sprintf()" formata dados do comando requisitado para uma única 
     pointer to the usb device to send the message to
 * **unsigned int pipe**
     endpoint “pipe” to send the message to
-* **void* data**
+* **void\* data**
     pointer to the data to send
 * **int len**
     length in bytes of the data to send
-* **int* actual_length**
+* **int\* actual_length**
     pointer to a location to put the actual length transferred in bytes
 * **int timeout**
     time in msecs to wait for the message to complete before timing out (if 0 the wait is forever)
