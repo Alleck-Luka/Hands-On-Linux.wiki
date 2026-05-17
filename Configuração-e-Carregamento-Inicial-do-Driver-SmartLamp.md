@@ -7,7 +7,7 @@ Dito isso, para poder registrar as fotos e listar os comandos solicitados pelas 
 
 Tendo os itens em mãos, repliquei o mesmo circuito da subequipe "Firmware e Protótipo" (1.1, 1.2, 1.3, 1.4). No entanto, por falta de recursos, utilizei o ESP32 modelo QinHeng Electronics CH340 (ao invés do ESP32 Silicon Labs CP2102, que é usado em sala) e não pude colocar um LDR na protoboard (que ainda assim pude testar, pois o pino 32 pôde detectar variações no ambiente e mostrar números aleatórios entre 0 e 50). O código utilizado para o firmware continua sendo o mesmo feito pela equipe anterior, porém com "ldrPin = 32".
 
-## Comparação entre os circuitos:
+## Comparação entre os circuitos
 Segue uma foto para garantir ao professor que, na prática, o circuito aqui feito é o mesmo montado pela subequipe "Firmware e Protótipo": 
 
 * Circuito construído pela subequipe "Driver Smartlamp": 
