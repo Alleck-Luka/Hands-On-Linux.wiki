@@ -230,3 +230,6 @@ O comando "sudo nano /etc/modprobe.d/blacklist.conf" serve para incluir em uma e
 #Substituting the USB driver for a custom one from Devtitans' Hands-On-Linux
 blacklist cdc_acm
 ```
+Em um segundo terminal, foi utilizado o comando `dmesg -w` para visualizar os outputs dos drivers em tempo real. Com o ESP32 no conectado ao USB e então enviando o comando "sudo insmod probe_2025.ko", o seguinte output aparece: 
+ 
+<img width="841" height="174" alt="Sucesso1-1" src="https://github.com/user-attachments/assets/80159d4b-e5d7-4baf-aaae-bc13fd5df53d" />
