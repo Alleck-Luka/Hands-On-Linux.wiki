@@ -44,6 +44,10 @@ Primeiramente, "sprintf()" formata dados do comando requisitado para uma única 
 * **int timeout**<br>
     Tempo em millisegundos para o qual a funcão irá esperar mensagens do dispositivo conectado (se timeout=0, a espera será infinita).
 
+Por fim, caso usb_bulk_msg() falhe, um log aparecerá se estiver analisando o comando `dmesg -w`.
+
+<img width="1000" height="500" alt="Screenshot from 2026-05-17 20-16-27" src="https://github.com/user-attachments/assets/588cd288-bdc9-4743-b70c-938ddbb56e73" />
+
 # Onde a função é chamada?
 
 A função "usb_write_serial()" é chamada ao final de "usb_prob()":
