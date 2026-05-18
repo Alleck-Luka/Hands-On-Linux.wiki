@@ -9,7 +9,12 @@ A última versão do driver smartlamp interage com o LDR, o LED e threshold do L
 # Demonstracão
 <img width="1000" height="500" alt="Screenshot from 2026-05-18 00-47-05" src="https://github.com/user-attachments/assets/3e2ffa4c-9783-46d5-b8e6-58db5754249a" />
 
-# Código Final
+# Dificuldades encontradas
+A parte mais difícil de se lidar nesse trabalho foi quanto a bugs silenciosos, a instabilidade das mensagens do ESP32 (que às vezes simplesmente param de vir, e era igual no ESP32 da sala de aula) e ter que ficar alternando entre o meu driver e o driver padrão, sem ter um segundo computador. A parte da fragmentacão de mensagens. Também a imcompatibilidade dos 2 modelos de ESP32. Mas, no final, deu tudo certo, e aprendi bastante refazendo o que o time de Prototipacão fez, lendo a documentacão do Kernel, consultando várias informacões online (bote muita informacão nisso). Agradeco pelo trabalho.
+
+E também eu verifiquei no meu código do repositório que coloquei "GET_THRESHOLD" e "SET_THRESHOLD" no meu código final, sysfs_2025.c, ao invés de "GET_TRESHOLD" e "SET_TRESHOLD" (sei que THRESHOLD é o gramaticalmente certo, mas o código do ESP32 que fizeram tem TRESHOLD). O código definitivo está abaixo.
+
+# Código final
 ```
 #include <linux/module.h>
 #include <linux/usb.h>
