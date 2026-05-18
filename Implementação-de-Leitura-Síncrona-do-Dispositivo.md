@@ -1,4 +1,4 @@
-Foi adicionado ao novo código apresentado na seção "Implementação da Escrita no Dispositivo via USB" o método "usb_write_read()" (o mesmo que está no repositório original, sem alterações):
+Foi adicionado ao novo código apresentado na seção "Implementação da Escrita no Dispositivo via USB" o método "usb_write_read()" (o mesmo que está no repositório original):
 
 ```
 // Lê uma linha completa da porta serial (até encontrar '\n')
@@ -58,26 +58,8 @@ static int usb_read_serial(void) {
         }
     }
 ```
-Primeiramente, "sprintf()" formata dados do comando requisitado para uma única string (com "\n" no final para previnir a problemas do log no dmesg) que será enviada para o firmware através da função ¨usb_bulk_msg()", a qual pode ser utilizada para enviar e ler mensagens. Segundo a [documentação do kernel Linux](https://www.kernel.org/doc/html/v4.14/driver-api/usb/writing_usb_driver.html), os parâmetros possuem as seguintes funcões:
-
-* **struct usb_device\* usb_dev**<br>
-    Ponteiro para o dispositivo destinatório
-
-* **unsigned int pipe**<br>
-    Carrega dados sobre endpoints, como número, direção, tipo, e mais. 
-* **void\* data**<br>
-    Ponteiro para os dados a serem enviados. 
-* **int len**<br>
-    Tamanho em bytes dos dados a serem enviados.
-* **int\* actual_length**<br>
-    Ponteiro que aponta para o tamanho dos bytes a serem tranferidos.
-* **int timeout**<br>
-    Tempo em millisegundos para o qual a funcão irá esperar mensagens do dispositivo conectado (se timeout=0, a espera será infinita).
-
-Por fim, caso usb_bulk_msg() falhe, um log aparecerá se estiver analisando o comando `dmesg -w`.
-
-<img width="1000" height="500" alt="Screenshot from 2026-05-17 20-16-27" src="https://github.com/user-attachments/assets/588cd288-bdc9-4743-b70c-938ddbb56e73" />
-
+As mensagens lidas pelo "usb_bulk_msg()" podem a acabar vindo fragmentadas, cada uma sendo interpretada como uma mensagem diferente (aparecendo em linhas diferentes no log por conta do "\n"). É por isso que foi criado um laço de repetição para inserir emno buffer "recv_line" todos fragmentos pertencentes a uma mesma mensagem, resultando em uma única string.
+ 
 # Onde a função é chamada?
 
 A função "usb_write_serial()" é chamada ao final de "usb_prob()":
@@ -96,17 +78,18 @@ static int usb_probe(struct usb_interface *interface, const struct usb_device_id
 
     printk(KERN_INFO "SmartLamp: Driver inicializado com sucesso!\n");
 
-    // TASK 2.2: Chame a função usb_write_serial para enviar o comando SET_LED com valor 100
-    // Descomente a linha abaixo e implemente a função usb_write_serial
-    ret = usb_write_serial("SET_TRESHOLD", 1);
-    ret = usb_write_serial("SET_LED", 100);
-    
+    // TASK 2.3: Leitura de dados periódicos enviados pelo firmware
+    // O firmware envia RES GET_LDR Z automaticamente a cada 2 segundos
+    // Descomente as linhas abaixo após implementar usb_read_serial
+    ret = usb_read_serial();
+    if (ret >= 0) {
+        printk(KERN_INFO "SmartLamp: Valor do LDR recebido: %d\n", ret);
+    }
+
     return 0;
 }
+
 ```
-Os comandos enviados em "usb_probe" têm os seguintes papéis:
-* "SET_TRESHOLD 1" -> Por conta do "ldrTreshold = 100" no código introduzido durante as tarefas da subequipe "Firmware e Protótipo", esse comando foi adicionado para que os valores do LDR pudessem se sobressair e fazer o LED brilhar;
-* "SET_LED 100" -> Aumenta a intensidade do LED para 100%.
 
 # Contribuições
 Contribuiu para as tasks 2.1, 2.2, 2.3 e 2.4 o membro de equipe Thiago Chaves.
