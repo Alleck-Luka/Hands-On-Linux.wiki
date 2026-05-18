@@ -6,6 +6,9 @@ A última versão do driver smartlamp interage com o LDR, o LED e threshold do L
 * /sys/kernel/smartlamp/ldr
 * /sys/kernel/smartlamp/threshold
 
+# Demonstracão
+<img width="1000" height="500" alt="Screenshot from 2026-05-18 00-47-05" src="https://github.com/user-attachments/assets/3e2ffa4c-9783-46d5-b8e6-58db5754249a" />
+
 # Código Final
 ```
 #include <linux/module.h>
@@ -98,7 +101,7 @@ static int smartlamp_config_serial(struct usb_device *dev)
         baudrate = kmalloc(sizeof(u32), GFP_KERNEL);
         if (!baudrate) return -ENOMEM;
         
-        *baudrate = 115200;
+        *baudrate = 9600;
 
         ret = usb_control_msg(dev, usb_sndctrlpipe(dev, 0),
                               0x1E, 0x41, 0, 0, baudrate, sizeof(u32), 1000);
@@ -129,7 +132,7 @@ static int smartlamp_config_serial(struct usb_device *dev)
         line_coding = kmalloc(sizeof(struct cdc_line_coding), GFP_KERNEL);
         if (!line_coding) return -ENOMEM;
 
-        line_coding->dwDTERate = cpu_to_le32(115200);
+        line_coding->dwDTERate = cpu_to_le32(9600);
         line_coding->bCharFormat = 0; 
         line_coding->bParityType = 0;
         line_coding->bDataBits = 8;
@@ -292,7 +295,7 @@ static int usb_write_serial(char *cmd, int param) {
 // Mensagens de outros comandos devem ser ignoradas.
 static int usb_read_serial(char *cmd) {
     int ret, actual_size;
-    int recv_size = 0;  // Quantidade de caracteres já recebidos em recv_line
+    int recv_size = 0;  // Quantidade de caracteres já recebidos em recv_lineContribuiu para as tasks 2.1, 2.2, 2.3 e 2.4 o membro de equipe Thiago Chaves.
     int i;
     int value = -1;
     char prefix[32];
@@ -440,6 +443,9 @@ static ssize_t attr_store(struct kobject *sys_obj, struct kobj_attribute *attr, 
     return count;
 }
 ```
+
+# Contribuições
+Contribuiu para as tasks 2.1, 2.2, 2.3 e 2.4 o membro de equipe Thiago Chaves.
 
 
 
