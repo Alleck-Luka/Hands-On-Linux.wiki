@@ -59,7 +59,9 @@ static int usb_read_serial(void) {
     }
 ```
 As mensagens lidas pelo "usb_bulk_msg()" podem a acabar vindo fragmentadas, cada uma sendo interpretada como uma mensagem diferente (aparecendo em linhas diferentes no log por conta do "\n"). É por isso que foi criado um laço de repetição para inserir emno buffer "recv_line" todos fragmentos pertencentes a uma mesma mensagem, resultando em uma única string.
- 
+
+<img width="1777" height="1042" alt="Screenshot from 2026-05-17 21-26-15" src="https://github.com/user-attachments/assets/98d35f34-234f-4395-b130-8cac7b51aa42" />
+
 # Onde a função é chamada?
 
 A função "usb_write_serial()" é chamada ao final de "usb_prob()":
