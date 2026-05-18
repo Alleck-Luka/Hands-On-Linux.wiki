@@ -380,8 +380,8 @@ static ssize_t attr_show(struct kobject *sys_obj, struct kobj_attribute *attr, c
         usb_write_serial("GET_LDR", -1);
         value = usb_read_serial("GET_LDR");
     } else if (strcmp(attr_name, "threshold") == 0) {
-        usb_write_serial("GET_THRESHOLD", -1);
-        value = usb_read_serial("GET_THRESHOLD");
+        usb_write_serial("GET_TRESHOLD", -1);
+        value = usb_read_serial("GET_TRESHOLD");
     }
 
     sprintf(buff, "%d\n", value);
@@ -399,7 +399,7 @@ static ssize_t attr_show(struct kobject *sys_obj, struct kobj_attribute *attr, c
 static ssize_t attr_store(struct kobject *sys_obj, struct kobj_attribute *attr, const char *buff, size_t count) {
     long ret, value;
     // attr_name guarda o nome do arquivo sysfs que recebeu a escrita.
-    // Use esse valor para decidir se o comando será SET_LED, SET_THRESHOLD
+    // Use esse valor para decidir se o comando será SET_LED, SET_TRESHOLD
     // ou se a operação deve ser recusada porque ldr é somente leitura.
     const char *attr_name = attr->attr.name;
 
@@ -418,7 +418,7 @@ static ssize_t attr_store(struct kobject *sys_obj, struct kobj_attribute *attr, 
     // TASK 2.4: implemente a escrita via sysfs.
     // Use attr_name para permitir escrita em led e threshold.
     // Para led, envie SET_LED com o valor recebido.
-    // Para threshold, envie SET_THRESHOLD com o valor recebido.
+    // Para threshold, envie SET_TRESHOLD com o valor recebido.
     // Depois de enviar, leia a resposta do firmware com usb_read_serial("SET_...").
     // O arquivo ldr representa o sensor de luz e deve ser somente leitura.
 
@@ -433,8 +433,8 @@ static ssize_t attr_store(struct kobject *sys_obj, struct kobj_attribute *attr, 
         usb_write_serial("SET_LED", value);
         usb_read_serial("SET_LED"); // Lê a resposta 'RES SET_LED' para esvaziar o buffer
     } else if (strcmp(attr_name, "threshold") == 0) {
-        usb_write_serial("SET_THRESHOLD", value);
-        usb_read_serial("SET_THRESHOLD"); 
+        usb_write_serial("SET_TRESHOLD", value);
+        usb_read_serial("SET_TRESHOLD"); 
     }
 
     return count;
