@@ -28,20 +28,23 @@ static int usb_write_serial(char *cmd, int param) {
     return 0;
 }
 ```
-Primeiramente, "sprintf()" formata dados do comando requisitado para uma única string que será enviada para o firmware através da função ¨usb_bulk_msg()", a qual pode ser utilizada para enviar e ler mensagens. Segundo a [documentacão do kernel Linux](https://www.kernel.org/doc/html/v4.14/driver-api/usb/writing_usb_driver.html), os parâmetros possuem as seguintes funcões:
+Primeiramente, "sprintf()" formata dados do comando requisitado para uma única string (com "\n" no final para previnir a problemas do log no dmesg) que será enviada para o firmware através da função ¨usb_bulk_msg()", a qual pode ser utilizada para enviar e ler mensagens. Segundo a [documentação do kernel Linux](https://www.kernel.org/doc/html/v4.14/driver-api/usb/writing_usb_driver.html), os parâmetros possuem as seguintes funcões:
 
 * **struct usb_device\* usb_dev**<br>
-    pointer to the usb device to send the message to
+    Ponteiro para o dispositivo destinatório
+
 * **unsigned int pipe**<br>
-    endpoint “pipe” to send the message to
+    Carrega dados sobre endpoints, como número, direção, tipo, e mais. 
 * **void\* data**<br>
-    pointer to the data to send
+    Ponteiro para os dados a serem enviados. 
 * **int len**<br>
-    length in bytes of the data to send
+    Tamanho em bytes dos dados a serem enviados.
 * **int\* actual_length**<br>
-    pointer to a location to put the actual length transferred in bytes
+    Ponteiro que aponta para o tamanho dos bytes a serem tranferidos.
 * **int timeout**<br>
-    time in msecs to wait for the message to complete before timing out (if 0 the wait is forever)
+    Tempo em millisegundos para o qual a funcão irá esperar mensagens do dispositivo conectado (se timeout=0, a espera será infinita).
+
+# Onde a função é chamada?
 
 A função "usb_write_serial()" é chamada ao final de "usb_prob()":
 ```
@@ -67,6 +70,9 @@ static int usb_probe(struct usb_interface *interface, const struct usb_device_id
     return 0;
 }
 ```
-Os comandos enviados têm os seguintes papéis:
+Os comandos enviados em "usb_probe" têm os seguintes papéis:
 * "SET_TRESHOLD 1" -> Por conta do "ldrTreshold = 100" no código introduzido durante as tarefas da subequipe "Firmware e Protótipo", esse comando foi adicionado para que os valores do LDR pudessem se sobressair e fazer o LED brilhar;
 * "SET_LED 100" -> Aumenta a intensidade do LED para 100%.
+
+# Contribuições
+Contribuiu para as tasks 2.1, 2.2, 2.3 e 2.4 o membro de equipe Thiago Chaves.
