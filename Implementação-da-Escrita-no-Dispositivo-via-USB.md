@@ -1,4 +1,4 @@
-Foi adicionado ao novo código apresentado na seção "Configuração e Carregamento Inicial do Driver SmartLamp" o método "usb_write_serial()" (o mesmo que está no repositório original):
+Foi adicionado ao novo código apresentado na seção "Configuração e Carregamento Inicial do Driver SmartLamp" o método "usb_write_serial()" (o mesmo que está no repositório original, sem alterações):
 
 ```
 // Envia um comando para o dispositivo USB
